@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://gamechangers.es/img/og-image.jpg?v=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Urbanist:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 /* Layout: white page, colour-powder hero with red frames, two-column programme, square-framed speaker grid. Single light look, as in the printed pieces. */
 :root {
@@ -179,6 +179,31 @@ footer img { height: 40px; width: auto; }
 .nps-thanks[hidden], #valora[hidden] { display: none; }
 .nps-note { font-size: 13px; color: var(--muted); margin: 16px 0 0; }
 @media (max-width: 680px) { .nps { padding: 20px 16px; } .nps-scale { grid-template-columns: repeat(6, minmax(0, 1fr)); } .nps-btn .f { font-size: 24px; } }
+
+.btn.closed { background: #E6E8EE; color: #6A7088; cursor: default; box-shadow: none; }
+.thx[hidden] { display: none; }
+.thx { position: fixed; inset: 0; z-index: 40; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(11,16,32,.55); backdrop-filter: blur(4px); animation: thxfade .3s ease; }
+.thx-card { position: relative; width: min(660px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: #fff; border-radius: 22px; padding: 44px 40px 36px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.35); animation: thxpop .45s cubic-bezier(.2,1.4,.4,1); }
+.thx-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: linear-gradient(90deg,#FF3228 0 25%,#0B1020 0 50%,#3F66C9 0 75%,#F28C38 0); pointer-events: none; }
+.thx-x { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #0B1020; color: #fff; font-size: 28px; line-height: 1; cursor: pointer; z-index: 1; }
+.thx-x:hover, .thx-x:focus-visible { background: #FF3228; outline: none; }
+.thx-logo { display: inline-flex; align-items: center; gap: 14px; cursor: pointer; margin: 10px 0 26px; }
+.thx-logo .ico { width: 96px; height: 96px; flex: none; }
+.thx-logo .wm { text-align: left; font-family: 'Barlow Condensed', 'Urbanist', sans-serif; font-weight: 700; line-height: .9; }
+.thx-logo .top { display: flex; align-items: center; gap: 12px; }
+.thx-logo .g { font-size: 58px; color: #0B1020; letter-spacing: 1px; }
+.thx-logo .top img { height: 30px; }
+.thx-logo .c { display: block; font-size: 58px; color: #FF3228; letter-spacing: 1px; }
+.thx-logo .ln { height: 2px; background: #0B1020; margin: 8px 0 6px; }
+.thx-logo .s { display: flex; align-items: center; gap: 6px; font-family: 'Barlow Condensed', 'Urbanist', sans-serif; font-size: 12.5px; letter-spacing: 1.6px; color: #0B1020; }
+.thx-logo .s i { width: 3px; height: 13px; background: #FF3228; }
+.thx-card h2 { margin: 0; font-size: clamp(24px, 4.2vw, 32px); line-height: 1.15; font-weight: 800; color: #0B1020; letter-spacing: -.5px; }
+.thx-card h2 em { font-style: normal; color: #FF3228; }
+.thx-card p { margin: 14px 0 0; font-size: 18px; color: #2A3044; }
+.thx-go { margin-top: 24px; }
+@keyframes thxfade { from { opacity: 0; } }
+@keyframes thxpop { from { transform: scale(.85) translateY(20px); opacity: 0; } }
+@media (max-width: 520px) { .thx-card { padding: 56px 18px 26px; } .thx-logo { gap: 10px; } .thx-logo .ico { width: 64px; height: 64px; } .thx-logo .g, .thx-logo .c { font-size: 40px; } .thx-logo .top img { height: 20px; } .thx-logo .s { font-size: 9px; letter-spacing: 1px; } }
 </style>
 </head>
 <body>
@@ -191,7 +216,7 @@ footer img { height: 40px; width: auto; }
       <li><a href="#ponentes">Ponentes</a></li>
       <li><a href="#info">Información</a></li>
     </ul>
-    <a class="btn btn-sm" href="https://forms.gle/EQGuAg3cJHFVVhh3A" target="_blank" rel="noopener" data-umami-event="Inscripción" data-umami-event-origen="menú">Inscríbete</a>
+    <span class="btn btn-sm closed" aria-disabled="true">Inscripciones cerradas</span>
   </div>
 </nav>
 
@@ -207,14 +232,7 @@ footer img { height: 40px; width: auto; }
       <h1>Game<br>Changers</h1>
       <div class="band"><b>I</b> Simposio Nacional de Marketing Deportivo</div>
       <div class="hero-cta">
-        <a class="btn" href="https://forms.gle/EQGuAg3cJHFVVhh3A" target="_blank" rel="noopener" data-umami-event="Inscripción" data-umami-event-origen="portada">Inscríbete gratis
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="#FF3228" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="count" id="count" aria-label="Cuenta atrás hasta el simposio">
-          <div><b id="cd-d">–</b><span>días</span></div>
-          <div><b id="cd-h">–</b><span>horas</span></div>
-          <div><b id="cd-m">–</b><span>min</span></div>
-          <div class="sec"><b id="cd-s">–</b><span>seg</span></div>
-        </div>
+        <button type="button" class="btn" id="thx-open">¡Gracias por venir! 🏆</button>
       </div>
     </div>
     <div class="when">
@@ -298,13 +316,9 @@ footer img { height: 40px; width: auto; }
     </div>
     <div class="reg" id="inscripcion" style="margin-top:40px">
       <div>
-        <h2>Reserva tu plaza</h2>
-        <p>La inscripción se hace a través del formulario. Los asistentes reciben certificado de asistencia y participación.</p>
-        <a class="btn" href="https://forms.gle/EQGuAg3cJHFVVhh3A" target="_blank" rel="noopener" data-umami-event="Inscripción" data-umami-event-origen="sección inscripción">Ir al formulario
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h16M13 5l7 7-7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <span class="link">forms.gle/EQGuAg3cJHFVVhh3A</span>
+        <h2>Inscripciones cerradas</h2>
+        <p>¡Muchas gracias a los 146 inscritos y a todos los que hicisteis posible la primera edición! Nos vemos en la <b>II edición de Game Changers en 2027</b>.</p>
       </div>
-      <div class="qr"><img src="img/qr.png" alt="Código QR del formulario de inscripción"></div>
     </div>
   </div>
 </section>
@@ -337,6 +351,19 @@ footer img { height: 40px; width: auto; }
   </div>
 </footer>
 
+
+<div class="thx" id="thx" role="dialog" aria-modal="true" aria-labelledby="thx-t" hidden>
+  <div class="thx-card">
+    <button type="button" class="thx-x" id="thx-x" aria-label="Cerrar y ver la web">&times;</button>
+    <div class="thx-logo" id="thx-logo" role="img" aria-label="Game Changers · I Simposio Nacional de Marketing Deportivo · Universidad Europea Madrid">
+      <svg class="ico" viewBox="0 0 120 120" aria-hidden="true"><path d="M 99.3 32.5 A 48 48 0 1 0 99.3 87.5" fill="none" stroke="#0B1020" stroke-width="9" stroke-linecap="round"/><polyline points="44,38 66,60 44,82" fill="none" stroke="#0B1020" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><polyline points="72,38 94,60 72,82" fill="none" stroke="#FF3228" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><line x1="94" y1="60" x2="116" y2="60" stroke="#FF3228" stroke-width="11" stroke-linecap="round"/></svg>
+      <div class="wm"><div class="top"><span class="g">GAME</span><img src="img/ue.png" alt=""></div><span class="c">CHANGERS</span><div class="ln"></div><span class="s"><i></i>SIMPOSIO NACIONAL DE MARKETING DEPORTIVO</span></div>
+    </div>
+    <h2 id="thx-t">¡Muchas gracias a todos/as por <em>cambiar las reglas del juego</em>!</h2>
+    <p>Nos vemos en la <b>II edición de GAME CHANGERS 2027</b>.</p>
+    <button type="button" class="btn thx-go" id="thx-go">Ver la web</button>
+  </div>
+</div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <script>
 (function () {
@@ -344,6 +371,7 @@ footer img { height: 40px; width: auto; }
   var target = new Date('2026-12-03T16:30:00+01:00').getTime();
   var els = { d: 'cd-d', h: 'cd-h', m: 'cd-m', s: 'cd-s' };
   for (var k in els) els[k] = document.getElementById(els[k]);
+  if (!els.d) els = null;
   function set(el, v) {
     v = String(v);
     if (el.textContent === v) return;
@@ -359,7 +387,7 @@ footer img { height: 40px; width: auto; }
     set(els.s, pad(Math.floor(diff / 1e3) % 60));
     if (diff === 0) document.getElementById('count').hidden = true;
   }
-  tick(); setInterval(tick, 1000);
+  if (els) { tick(); setInterval(tick, 1000); }
 
   /* anonymous section-reach events (only if analytics is loaded) */
   if ('IntersectionObserver' in window) {
@@ -477,6 +505,32 @@ footer img { height: 40px; width: auto; }
     if (i >= 9 && window.gcBurst) { var r = btns[i].getBoundingClientRect(); window.gcBurst(r.left + r.width / 2, r.top); }
   }
   if (done !== null && done !== '' && !isNaN(+done)) show(+done);
+})();
+
+/* thank-you popup */
+(function () {
+  var m = document.getElementById('thx'); if (!m) return;
+  var last = null;
+  function fire() {
+    if (!window.gcBurst) return;
+    var r = document.getElementById('thx-logo').getBoundingClientRect();
+    window.gcBurst(r.left + r.width * .2, r.top + r.height / 2);
+    setTimeout(function () { window.gcBurst(innerWidth * .2, innerHeight * .3); }, 180);
+    setTimeout(function () { window.gcBurst(innerWidth * .8, innerHeight * .3); }, 320);
+  }
+  function open() {
+    last = document.activeElement; m.hidden = false; document.body.style.overflow = 'hidden';
+    document.getElementById('thx-x').focus();
+    setTimeout(fire, 250);
+  }
+  function close() { m.hidden = true; document.body.style.overflow = ''; if (last && last.focus) last.focus(); }
+  document.getElementById('thx-x').addEventListener('click', close);
+  document.getElementById('thx-go').addEventListener('click', close);
+  document.getElementById('thx-logo').addEventListener('click', fire);
+  m.addEventListener('click', function (e) { if (e.target === m) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !m.hidden) close(); });
+  var b = document.getElementById('thx-open'); if (b) b.addEventListener('click', open);
+  open();
 })();
 </script>
 
